@@ -13,17 +13,19 @@ javac *.java
 Run the game:
 
 ```bash
-java App
+java Main
 ```
 
 ## How to play
 
 - Click a number at the bottom.
-- Click a tile to place the number.
-- A wrong number shows as an error.
+- Click an empty tile to place the number.
+- A correct number stays on the tile.
+- A wrong number adds 1 to the error count at the top.
 
 ## Credits
 
 Based on the sudoku tutorial by Kenny Yip Coding (YouTube):
+
 - Video: https://youtu.be/vXcI_XI-Eww
 - Original code: https://github.com/ImKennyYip/sudoku-java
