@@ -100,6 +100,27 @@ public class Sudoku {
         }
         tile.setFocusable(false);
         boardPanel.add(tile);
+
+        tile.addActionListener(new ActionListener(){
+          public void actionPerformed(ActionEvent e) {
+            Tile tile = (Tile) e.getSource();
+            int r = tile.r;
+            int c = tile.c;
+            if(numSelected != null) {
+              if (!tile.getText().isEmpty()) {
+                return;
+              }
+              String numSelectedText = numSelected.getText();
+              String tileSolution = String.valueOf(solution[r].charAt(c));
+              if (tileSolution.equals(numSelectedText) ) {
+                tile.setText(numSelectedText);
+              } else {
+                errors += 1;
+                textLabel.setText("Sudoku: " + String.valueOf(errors));
+              }
+            }
+          }
+        });
       }
     }
   }
