@@ -43,6 +43,11 @@ public class Sudoku {
   JLabel textLabel = new JLabel();
   JPanel textPanel = new JPanel();
   JPanel boardPanel = new JPanel();
+  JPanel buttonsPanel = new JPanel();
+
+  JButton numSelected = null;
+  int errors = 0;
+
   
   Sudoku() {
    
@@ -62,6 +67,11 @@ public class Sudoku {
     boardPanel.setLayout(new GridLayout(9, 9));
     setUpTiles();
     frame.add(boardPanel, BorderLayout.CENTER);
+
+    buttonsPanel.setLayout(new GridLayout(1, 9));
+    setupButtons();
+    frame.add(buttonsPanel, BorderLayout.SOUTH);
+
     frame.setVisible(true);
   }
 
@@ -70,9 +80,49 @@ public class Sudoku {
       for (int c = 0; c < 9; c++) {
         Tile tile = new Tile(r, c);
         char tileChar = puzzle[r].charAt(c);
-        tile.setText(String.valueOf(tileChar));
+        if(tileChar != '-'){
+          tile.setFont(new Font("Arial", Font.BOLD,20));
+          tile.setText(String.valueOf(tileChar));
+          tile.setBackground(Color.lightGray);
+        } else {
+          tile.setFont(new Font("Arial", Font.PLAIN, 20));
+          tile.setBackground(Color.white);
+        }
+
+        if ((r == 2 && c == 2) || (r == 2 && c == 5) || (r == 5 && c == 2) || (r == 5 && c == 5)){
+          tile.setBorder(BorderFactory.createMatteBorder(1 , 1, 5, 5, Color.black));
+        } else if (r==2 || r == 5){
+          tile.setBorder(BorderFactory.createMatteBorder(1 , 1, 5, 1, Color.black));
+        } else if (c==2 || c == 5) {
+          tile.setBorder(BorderFactory.createMatteBorder(1 , 1, 1, 5, Color.black));
+        } else {
+          tile.setBorder(BorderFactory.createLineBorder(Color.black));
+        }
+        tile.setFocusable(false);
         boardPanel.add(tile);
       }
     }
+  }
+
+  void setupButtons(){
+     for(int i = 1; i < 10;i++) {
+      JButton button = new JButton();
+      button.setFont(new Font("Arial", Font.BOLD, 20));
+      button.setText(String.valueOf(i));
+      button.setFocusable(false);
+      button.setBackground(Color.white);
+      buttonsPanel.add(button);
+
+      button.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          JButton button = (JButton) e.getSource();
+          if (numSelected != null) {
+            numSelected.setBackground(Color.white);
+          }
+          numSelected = button;
+          numSelected.setBackground(Color.lightGray);
+        }
+      });
+     }
   }
 }
